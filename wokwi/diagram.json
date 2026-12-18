@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "author": "Kelompok Smart Farming - Penyiram Tanaman + Notifikasi Siap Panen",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -130,
+      "left": -200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -170,
+      "left": 30,
+      "attrs": {
+        "distance": "47"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 30,
+      "left": 230,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPump",
+      "top": -40,
+      "left": 430,
+      "attrs": {
+        "color": "blue",
+        "label": "POMPA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 70,
+      "left": 410,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -120,
+      "left": 300,
+      "attrs": {
+        "volume": "0.3"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 180,
+      "left": 240,
+      "attrs": {
+        "color": "green",
+        "label": "ONLINE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 280,
+      "left": 220,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 180,
+      "left": 310,
+      "attrs": {
+        "color": "red",
+        "label": "SIAP PANEN"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 280,
+      "left": 290,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pot1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v20",
+        "h80"
+      ]
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v60"
+      ]
+    ],
+    [
+      "pot1:SIG",
+      "esp:34",
+      "green",
+      [
+        "v40",
+        "h60"
+      ]
+    ],
+    [
+      "ultrasonic1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v40",
+        "h-80",
+        "v260"
+      ]
+    ],
+    [
+      "ultrasonic1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v30",
+        "h40"
+      ]
+    ],
+    [
+      "ultrasonic1:TRIG",
+      "esp:19",
+      "magenta",
+      [
+        "v60",
+        "h60"
+      ]
+    ],
+    [
+      "ultrasonic1:ECHO",
+      "esp:18",
+      "cyan",
+      [
+        "v70",
+        "h50"
+      ]
+    ],
+    [
+      "relay1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "h-30",
+        "v150"
+      ]
+    ],
+    [
+      "relay1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-40"
+      ]
+    ],
+    [
+      "relay1:IN",
+      "esp:26",
+      "orange",
+      [
+        "h-50",
+        "v60"
+      ]
+    ],
+    [
+      "relay1:COM",
+      "esp:5V",
+      "red",
+      [
+        "h20",
+        "v200",
+        "h-260"
+      ]
+    ],
+    [
+      "relay1:NO",
+      "ledPump:A",
+      "blue",
+      [
+        "h30",
+        "v-60"
+      ]
+    ],
+    [
+      "ledPump:C",
+      "r1:1",
+      "black",
+      [
+        "v10"
+      ]
+    ],
+    [
+      "r1:2",
+      "esp:GND.2",
+      "black",
+      [
+        "v40",
+        "h-300"
+      ]
+    ],
+    [
+      "bz1:2",
+      "esp:23",
+      "gold",
+      [
+        "v60",
+        "h-200"
+      ]
+    ],
+    [
+      "bz1:1",
+      "esp:GND.2",
+      "black",
+      [
+        "v70",
+        "h-210"
+      ]
+    ],
+    [
+      "esp:27",
+      "ledGreen:A",
+      "green",
+      [
+        "h-30",
+        "v110",
+        "h270"
+      ]
+    ],
+    [
+      "ledGreen:C",
+      "r2:1",
+      "black",
+      [
+        "v10"
+      ]
+    ],
+    [
+      "r2:2",
+      "esp:GND.2",
+      "black",
+      [
+        "v20"
+      ]
+    ],
+    [
+      "esp:25",
+      "ledRed:A",
+      "red",
+      [
+        "h-20",
+        "v100",
+        "h350"
+      ]
+    ],
+    [
+      "ledRed:C",
+      "r3:1",
+      "black",
+      [
+        "v10"
+      ]
+    ],
+    [
+      "r3:2",
+      "esp:GND.2",
+      "black",
+      [
+        "v20"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
